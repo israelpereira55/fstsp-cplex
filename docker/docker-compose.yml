@@ -1,0 +1,12 @@
+services:
+  fstsp:
+    image: fstsp-cplex
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ../src:/src
+    working_dir: /src
+    user: "${UID:-1000}:${GID:-1000}"
+    stdin_open: true
+    tty: true
